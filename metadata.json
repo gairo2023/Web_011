@@ -1,0 +1,6 @@
+{
+  "name": "AI Fitness & Training Optimization Assistant",
+  "description": "A tactical fitness performance optimizer for Army Cadets featuring AI-driven training plans, real-time run tracking, and performance telemetry.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": []
+}

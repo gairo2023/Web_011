@@ -1,0 +1,56 @@
+@import "tailwindcss";
+
+@theme {
+  --color-tactical-bg: #0D0E10;
+  --color-tactical-surface: #1A1C1E;
+  --color-tactical-border: #313539;
+  --color-accent-green: #97C05C;
+  --color-accent-orange: #F38C32;
+  --color-text-primary: #E6E8EA;
+  --color-text-secondary: #909499;
+
+  --font-mono: "Courier New", Courier, monospace;
+  --font-sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+@layer base {
+  body {
+    @apply bg-tactical-bg text-text-primary font-sans antialiased overflow-hidden;
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-sans uppercase tracking-wider;
+  }
+
+  .mono {
+    @apply font-mono;
+  }
+}
+
+.tactical-panel {
+  @apply bg-tactical-bg p-5 flex flex-col gap-5 border-tactical-border border-r last:border-r-0;
+}
+
+.panel-header {
+  @apply flex justify-between items-baseline border-l-2 border-accent-green pl-2 mb-2;
+}
+
+.panel-title {
+  @apply text-xs font-bold uppercase tracking-widest text-text-secondary;
+}
+
+.metric-box {
+  @apply bg-tactical-surface p-3 border border-tactical-border relative;
+}
+
+.metric-label {
+  @apply text-[10px] text-text-secondary uppercase mb-1;
+}
+
+.metric-value {
+  @apply font-mono text-xl font-bold text-accent-green;
+}
+
+.ai-card {
+  @apply bg-tactical-surface border border-tactical-border p-4 rounded-sm;
+}

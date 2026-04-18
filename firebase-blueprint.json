@@ -1,0 +1,66 @@
+{
+  "entities": {
+    "Cadet": {
+      "title": "Cadet",
+      "description": "User profile for the army cadet",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Firebase Auth unique ID" },
+        "name": { "type": "string", "description": "Full name" },
+        "rank": { "type": "string", "description": "Military rank" },
+        "gender": { "type": "string", "enum": ["male", "female", "other"] },
+        "age": { "type": "number" },
+        "unit": { "type": "string", "description": "Military unit assigned" },
+        "joinedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "name"]
+    },
+    "PerformanceLog": {
+      "title": "PerformanceLog",
+      "description": "Daily fitness and performance tracking entry",
+      "type": "object",
+      "properties": {
+        "cadetUid": { "type": "string" },
+        "date": { "type": "string", "format": "date" },
+        "runDistance": { "type": "number", "description": "Distance in meters" },
+        "runDuration": { "type": "number", "description": "Duration in seconds" },
+        "pushUps": { "type": "number" },
+        "sitUps": { "type": "number" },
+        "pullUps": { "type": "number" },
+        "benchPressMax": { "type": "number", "description": "Max lift in kg" },
+        "squatMax": { "type": "number" },
+        "deadliftMax": { "type": "number" },
+        "caloriesBurned": { "type": "number" },
+        "fatigueLevel": { "type": "number", "description": "1-10 self-reported fatigue" }
+      },
+      "required": ["cadetUid", "date"]
+    },
+    "TrainingPlan": {
+      "title": "TrainingPlan",
+      "description": "AI-generated training schedule",
+      "type": "object",
+      "properties": {
+        "cadetUid": { "type": "string" },
+        "generatedAt": { "type": "string", "format": "date-time" },
+        "planData": { "type": "string", "description": "JSON string of the AI generated training split" },
+        "explanation": { "type": "string" },
+        "targetDate": { "type": "string", "format": "date" }
+      },
+      "required": ["cadetUid", "generatedAt", "planData"]
+    }
+  },
+  "firestore": {
+    "/cadets/{uid}": {
+      "schema": "Cadet",
+      "description": "Collection of cadet profiles"
+    },
+    "/performance_logs/{logId}": {
+      "schema": "PerformanceLog",
+      "description": "Historical performance data logs"
+    },
+    "/training_plans/{planId}": {
+      "schema": "TrainingPlan",
+      "description": "AI-generated training plans optimized for cadets"
+    }
+  }
+}
